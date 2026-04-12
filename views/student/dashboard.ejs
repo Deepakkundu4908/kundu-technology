@@ -1,0 +1,65 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+<h1>Student Dashboard</h1>
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary">
+        <div class="card-body text-center">
+          <h5>Total Courses</h5>
+          <h2><%= stats.totalEnrollments || 0 %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success">
+        <div class="card-body text-center">
+          <h5>Completion Rate</h5>
+          <h2><%= stats.completionRate %>%</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info">
+        <div class="card-body text-center">
+          <h5>Avg Progress</h5>
+          <h2><%= stats.avgProgress %>%</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning">
+        <div class="card-body text-center">
+          <h5>Avg Score</h5>
+          <h2><%= stats.avgScore || 0 %>%</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Progress Chart -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <canvas id="progressChart"></canvas>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h5>Welcome back!</h5>
+      <p>Grade: <%= user.grade %></p>
+    </div>
+  </div>
+  <h3 class="mt-5">Recent Activity</h3>
+  <% if (enrollments.length) { %>
+    <div class="list-group">
+      <% enrollments.forEach(enr => { %>
+        <a href="/student/course/<%= enr.course._id %>" class="list-group-item">
+          <%= enr.course.title %> - <%= enr.progress %>% complete
+        </a>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>No courses enrolled. <a href="/courses">Browse courses</a></p>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>
+

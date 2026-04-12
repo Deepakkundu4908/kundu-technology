@@ -1,0 +1,188 @@
+<%- include('../partials/header') %>
+
+<div class="container-fluid py-4">
+  <div class="row">
+    <div class="col-lg-3">
+      <div class="card sticky-top" style="top: 20px;">
+        <div class="card-header">
+          <h5><i class="fas fa-filter"></i> Job Filters</h5>
+        </div>
+        <div class="card-body p-0">
+          <form id="filterForm" method="GET">
+            <div class="p-3 border-bottom">
+              <div class="mb-3">
+                <label class="form-label small">Search Jobs</label>
+                <input type="text" name="search" class="form-control form-control-sm" value="<%= typeof search !== 'undefined' ? search : '' %>" placeholder="Job title...">
+              </div>
+            </div>
+            <div class="p-3">
+              <div class="mb-3">
+                <label class="form-label small">Location</label>
+                <input type="text" name="location" class="form-control form-control-sm" value="<%= typeof location !== 'undefined' ? location : '' %>" placeholder="City, Remote...">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small">Type</label>
+                <select name="type" class="form-select form-select-sm">
+                  <option value="">All</option>
+                  <option value="full-time">Full Time</option>
+                  <option value="part-time">Part Time</option>
+                  <option value="internship">Internship</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 btn-sm">Filter Jobs</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2>Job Portal <small class="text-muted">(<%= typeof jobs !== 'undefined' ? jobs.length : 0 %> jobs found)</small></h2>
+          <% if (typeof total !== 'undefined' && total > 0) { %>
+            <small class="text-muted">Page <%= typeof current !== 'undefined' ? current : 1 %> of <%= typeof pages !== 'undefined' ? pages : 1 %></small>
+          <% } %>
+        </div>
+        <div>
+          <button class="btn btn-outline-primary btn-sm" onclick="fetchLatestJobs()">
+            <i class="fas fa-sync-alt"></i> Refresh
+          </button>
+        </div>
+      </div>
+
+      <% if (!jobs || jobs.length === 0) { %>
+        <div class="text-center py-5">
+          <i class="fas fa-briefcase fa-5x text-muted mb-4"></i>
+          <h4>No jobs match your criteria</h4>
+          <p class="text-muted">Try adjusting your search or location filters.</p>
+          <button onclick="fetchLatestJobs()" class="btn btn-primary">Fetch Latest Jobs</button>
+        </div>
+      <% } else { %>
+        <div class="row g-4">
+          <% jobs.forEach(job => { %>
+            <div class="col-lg-4 col-md-6">
+              <div class="card h-100 shadow-sm border-0 hvr-grow">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h6 class="card-title mb-2 flex-grow-1">
+                      <%= job.title %>
+                    </h6>
+                    <span class="badge bg-success"><%= job.type?.replace('-', ' ') || 'Full-time' %></span>
+                  </div>
+                  <h6 class="fw-bold text-primary mb-2"><%= job.company %></h6>
+                  <p class="text-muted small mb-2"><%= job.location %></p>
+                  <div class="mb-3">
+                    <span class="badge bg-info me-1 mb-1"><i class="fas fa-dollar-sign"></i> <%= job.salary %></span>
+                    <span class="badge bg-light text-dark"><i class="fas fa-globe"></i> <%= job.source %></span>
+                  </div>
+                  <p class="card-text small text-truncate-3"><%= job.description %></p>
+                  <div class="mt-auto">
+                    <% if (typeof user !== 'undefined' && user) { %>
+                      <button onclick="applyJob('<%= job._id %>')" class="btn btn-primary w-100 mb-2">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                      </button>
+                      <small class="text-muted">Applied by <%= (job.applicants || []).length %> candidates</small>
+                    <% } else { %>
+                      <a href="/auth/login?redirect=/jobs" class="btn btn-primary w-100 mb-2">
+                        <i class="fas fa-sign-in-alt"></i> Login to Apply
+                      </a>
+                    <% } %>
+                    <a href="<%= job.applyLink %>" target="_blank" class="btn btn-outline-secondary w-100 btn-sm">
+                      <i class="fas fa-external-link-alt"></i> External Apply
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+
+        <% if (typeof pages !== 'undefined' && pages > 1) { %>
+          <nav class="mt-5">
+            <ul class="pagination justify-content-center">
+              <% if (typeof current !== 'undefined' && current > 1) { %>
+                <li class="page-item">
+                  <a class="page-link" href="?page=<%= current - 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&location=<%= typeof location !== 'undefined' ? location : '' %>">Previous</a>
+                </li>
+              <% } %>
+              <% for(let i = 1; i <= (typeof pages !== 'undefined' ? pages : 1); i++) { %>
+                <li class="page-item <%= i === (typeof current !== 'undefined' ? current : 1) ? 'active' : '' %>">
+                  <a class="page-link" href="?page=<%= i %>&search=<%= typeof search !== 'undefined' ? search : '' %>&location=<%= typeof location !== 'undefined' ? location : '' %>"><%= i %></a>
+                </li>
+              <% } %>
+              <% if (typeof current !== 'undefined' && current < (typeof pages !== 'undefined' ? pages : 1)) { %>
+                <li class="page-item">
+                  <a class="page-link" href="?page=<%= current + 1 %>&search=<%= typeof search !== 'undefined' ? search : '' %>&location=<%= typeof location !== 'undefined' ? location : '' %>">Next</a>
+                </li>
+              <% } %>
+            </ul>
+          </nav>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+async function applyJob(jobId) {
+  if (confirm('Apply for this job?')) {
+    try {
+      const response = await fetch(`/jobs/apply/${jobId}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({jobId, resumeUrl: ''})
+      });
+      const data = await response.json();
+      if (data.success) {
+        alert(data.message);
+        location.reload();
+      } else {
+        alert(data.error);
+      }
+    } catch (error) {
+      alert('Apply failed. Login required.');
+    }
+  }
+}
+
+async function fetchLatestJobs() {
+  try {
+    await fetch('/jobs/seed');
+    location.reload();
+  } catch (error) {
+    alert('Refresh failed - check console');
+  }
+}
+
+document.getElementById('filterForm')?.addEventListener('submit', function(e) {
+  const formData = new FormData(this);
+  const params = new URLSearchParams(formData).toString();
+  window.location.search = '?' + params;
+  e.preventDefault();
+});
+</script>
+
+<style>
+.text-truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  box-orient: vertical;
+  overflow: hidden;
+}
+.hvr-grow {
+  transition: transform 0.2s;
+}
+.hvr-grow:hover {
+  transform: scale(1.02);
+}
+.card:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+}
+</style>
+

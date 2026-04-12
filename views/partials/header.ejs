@@ -1,0 +1,60 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/">
+      <i class="fas fa-graduation-cap me-2"></i>Kundu Technology
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="/library"><i class="fas fa-book me-1"></i>Library</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/jobs"><i class="fas fa-briefcase me-1"></i>Jobs</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/courses"><i class="fas fa-book-open me-1"></i>Courses</a>
+        </li>
+      </ul>
+      
+      <ul class="navbar-nav">
+        <% if (typeof user !== 'undefined' && user) { %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+              <img src="<%- user.avatar || '/images/default-avatar.jpg' %>" class="rounded-circle me-2" width="30" height="30" alt="Avatar">
+              <%= user.name %>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <% if (user.role === 'admin') { %>
+                <li><a class="dropdown-item" href="/admin/dashboard"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</a></li>
+              <% } else if (user.role === 'student') { %>
+                <li><a class="dropdown-item" href="/student/dashboard"><i class="fas fa-tachometer-alt me-2"></i>Student Dashboard</a></li>
+              <% } else if (user.role === 'teacher') { %>
+                <li><a class="dropdown-item" href="/teacher/dashboard"><i class="fas fa-tachometer-alt me-2"></i>Teacher Dashboard</a></li>
+              <% } else if (user.role === 'parent') { %>
+                <li><a class="dropdown-item" href="/parent/dashboard"><i class="fas fa-tachometer-alt me-2"></i>Parent Dashboard</a></li>
+              <% } %>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+              <li><a class="dropdown-item" href="/auth/logout"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/login"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/signup"><i class="fas fa-user-plus me-1"></i>Sign Up</a>
+          </li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

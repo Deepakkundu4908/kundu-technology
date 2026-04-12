@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<div class="container py-5">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-gradient-primary text-white text-center py-4">
+          <h1 class="mb-1"><i class="fas fa-briefcase me-3"></i><%= job.title %></h1>
+          <h5 class="mb-0"><%= job.company %></h5>
+        </div>
+        <div class="card-body p-5">
+          <div class="row mb-5">
+            <div class="col-md-6">
+              <h6 class="text-primary mb-1"><i class="fas fa-map-marker-alt me-2"></i>Location</h6>
+              <p class="fs-5"><%= job.location %></p>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-primary mb-1"><i class="fas fa-clock me-2"></i>Type</h6>
+              <p class="fs-5 badge bg-success fs-6 px-3 py-2"><%= job.type?.replace('-', ' ') || 'Full-time' %></p>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-primary mb-1"><i class="fas fa-dollar-sign me-2"></i>Salary</h6>
+              <p class="fs-5 fw-bold text-success"><%= job.salary %></p>
+            </div>
+            <div class="col-md-6">
+              <h6 class="text-primary mb-1"><i class="fas fa-globe me-2"></i>Source</h6>
+              <p class="fs-5"><%= job.source %></p>
+            </div>
+          </div>
+          
+          <h4 class="mb-4 border-bottom pb-3">Job Description</h4>
+          <p class="lead"><%= job.description %></p>
+          
+          <div class="mt-5">
+            <% if (typeof user !== 'undefined' && user) { %>
+              <button onclick="applyJob('<%= job._id %>')" class="btn btn-primary btn-lg w-100 mb-3 shadow-lg">
+                <i class="fas fa-paper-plane me-2"></i>Apply Now
+              </button>
+              <small class="text-muted">✓ Applied by <%= (job.applicants || []).length %> candidates</small>
+            <% } else { %>
+              <a href="/auth/login?redirect=/jobs/profile/<%= job._id %>" class="btn btn-primary btn-lg w-100 mb-3 shadow-lg">
+                <i class="fas fa-sign-in-alt me-2"></i>Login to Apply
+              </a>
+            <% } %>
+            <a href="<%= job.applyLink %>" target="_blank" class="btn btn-outline-primary btn-lg w-100 shadow-sm">
+              <i class="fas fa-external-link-alt me-2"></i>Apply on Company Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
+

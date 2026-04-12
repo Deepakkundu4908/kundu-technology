@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <h1>Teacher Dashboard</h1>
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary">
+        <div class="card-body">
+          <h5>Total Courses</h5>
+          <h2><%= stats.courses %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-success">
+        <div class="card-body">
+          <h5>Enrollments</h5>
+          <h2><%= stats.enrollments %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning">
+        <div class="card-body">
+          <h5>Revenue</h5>
+          <h2>₹<%= stats.revenue || 0 %></h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info">
+        <div class="card-body">
+          <h5>Recent Students</h5>
+          <h2><%= stats.recentStudents ? stats.recentStudents.length : 0 %></h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mt-5">
+    <a href="/teacher/courses/create" class="btn btn-primary">Create New Course</a>
+  </div>
+</div>
+<%- include('../partials/footer') %>
+

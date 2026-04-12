@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Courses - Teacher</title>
+</head>
+<body>
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-md-8">
+      <h2>My Courses</h2>
+      <% if (courses.length === 0) { %>
+        <p>No courses yet. <a href="/teacher/courses/create">Create your first course</a></p>
+      <% } else { %>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Status</th>
+              <th>Enrollments</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% courses.forEach(course => { %>
+              <tr>
+                <td><%= course.title %></td>
+                <td><span class="badge <%= course.isPublished ? 'bg-success' : 'bg-warning' %>"><%= course.isPublished ? 'Published' : 'Draft' %></span></td>
+                <td><%= course.students.length %></td>
+                <td>
+                  <a href="#" class="btn btn-sm btn-primary">Edit</a>
+                  <a href="#" class="btn btn-sm btn-success">Publish</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">
+          <h5>Quick Create</h5>
+        </div>
+        <div class="card-body">
+          <form action="/teacher/courses" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+              <label>Title</label>
+              <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label>Description</label>
+              <textarea name="description" class="form-control"></textarea>
+            </div>
+            <div class="mb-3">
+              <label>Category</label>
+              <select name="category" class="form-select">
+                <option>STEM</option>
+                <option>Arts</option>
+                <option>Exam Prep</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label>Grade</label>
+              <input type="text" name="grade" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label>Price</label>
+              <input type="number" name="price" class="form-control" step="0.01">
+            </div>
+            <div class="mb-3">
+              <label>Thumbnail</label>
+              <input type="file" name="thumbnail" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Create Course</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>
+</body>
+</html>
+```
+
+</xai:function_call 
+
+Need multiple.
+
+Pattern: parallel creates for views/teacher/manageCourses.ejs, views/student/courses.ejs, views/teacher/dashboard.ejs (if needed), update home/index.ejs for courses link to /courses.
+
+First, add homeRoutes /courses.
+
+Read current homeRoutes.js to edit.
+
+Previous read: simple router.get('/', homeController.index); module.exports.
+
+Edit to add router.get('/courses', courseController.listCourses);
+
+Also need create views/home/courses.ejs for public list (US10,15).
+
+For navbar, edit views/partials/header.ejs – add or change Courses href="/courses".
+
+Since Phase 1 core ready, update TODO mark Phase 1 complete, create basic views, then completion.
+
+To fix linter \n, ignore or re-edit routes with better new_str.
+
+Diffs show \n literal inserted – mistake in tool call, new_str had \n literal instead of actual newlines.
+
+To fix: re-edit routes to replace the literal \n lines.
+
+From diff: line has literal \n – invalid JS.
+
+Yes, need fix: use separate lines without literal \n.
+
+Use create_file for full route files or multi edit.
+
+To fix, read routes/teacherRoutes.js, see exact, then edit the literal line.
+
+Yes. 
+
+First read routes/teacherRoutes.js. 
+</thinking> 
+
+<xai:function_call name="read_file">
+<parameter name="path">/workspaces/kundu-technology/routes/teacherRoutes.js
